@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./header.css">
+</head>
+<body>
+     <div class="header">
+                <div class="tittle">
+                    <div class="header-logo">
+                        <span>QuoQizz</span>
+                    </div>
+                    <div class="welcome-tittle">
+                        <span>Chúc bạn có một ngày làm việc và học tập hiệu quả! </span>
+                    </div>
+                </div>
+                <button popovertarget="settings-popover" class="option-button">
+                    <span>⚙️ Cài Đặt</span>
+                </button>
+                <div id="settings-popover" popover>
+                    <button popovertarget="settings-popover" popovertargetaction="hide" id="exitBtn">Đóng</button>
+                    <div class="setting-Tittle">
+                        <h1>Cài đặt</h1>
+                    </div>
+                    <div class="theme">
+                        <h2>Chọn theme</h2>
+                        <div class="themeSelection">
+                            <label style="cursor:pointer" class="theme-option" id="theme1" >
+                                <img src="https://www.nasa.gov/wp-content/uploads/2023/03/272982main_a1689_full.jpg?w=1041" alt="">
+                                <p>Mặc định</p>
+                                <input type="radio" name="theme" id="theme1-radio" checked>
+                            </label>
+                            <label style="cursor:pointer" class="theme-option" id="theme2">
+                                <img src="https://img.magnific.com/vector-mien-phi/hinh-anh-minh-hoa-tet-phang_52683-154014.jpg?semt=ais_hybrid&w=740&q=80" alt="">
+                                <p>Tết</p>
+                                <input type="radio" name="theme" id="theme2-radio">
+                            </label>
+                            <label style="cursor:pointer" class="theme-option" id="theme3">
+                                <img src="https://media.istockphoto.com/id/454803139/vector/santa-claus-with-christmas-tree.jpg?s=612x612&w=is&k=20&c=KnC4y28xLk-594q3OGRBI6ySjBZ2QmD_7mK4Mma4Dcs=" alt="">
+                                <p>Giáng sinh</p>
+                                <input type="radio" name="theme" id="theme3-radio">
+                            </label>
+                        </div>
+                        <div class="light-dark">
+                            <label style="cursor:pointer" class="lightDark" id="light-theme">
+                                <img src="https://cdn-icons-png.flaticon.com/512/869/869869.png" alt="">
+                                <p>Sáng</p>
+                                <input type="radio" name="lightDark" id="light-theme-radio" checked>
+                            </label>
+                            <label style="cursor:pointer" class="lightDark" id="dark-theme">
+                                <img src="https://cdn-icons-png.flaticon.com/512/869/869869.png" alt="" style="filter: invert(1);">
+                                <p>Tối</p>
+                                <input type="radio" name="lightDark" id="dark-theme-radio">
+                            </label>
+                        </div>
+                        <div class="transQuizTime">
+                            <h5>Điều chỉnh thời gian chuyển câu hỏi</h5>
+                            <select>
+                                <option value="0">Ấn chuyển thủ công</option>
+                                <option value="5">5 giây</option>
+                                <option value="10">10 giây</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+</body>
+</html>

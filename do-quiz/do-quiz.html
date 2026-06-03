@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Làm Quiz - QuoQizz</title>
+    <link rel="stylesheet" href="./do-quiz.css">
+    <script src="../header-footer.js"></script>
+    <link rel="stylesheet" href="../header.css">
+    <link rel="stylesheet" href="../footer.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Sidebar Menu -->
+        <div class="side-bar">
+            <div class="site-logo">
+                <a href="../home-page/home-page.html"><span>📚QuoQizz</span></a>
+            </div>
+            <div class="nav-menu">
+                <div class="nav-option" id="home-nav">
+                    <img src="../home-page/home-page-imgs/house.png" alt="">
+                    <a href="../home-page/home-page.html">Trang chủ</a>
+                </div>
+                <div class="nav-option" id="quiz-create">
+                    <img src="../home-page/home-page-imgs/plus.png" alt="">
+                    <a href="../quiz-creation/quiz-type-selection.html">Tạo quiz</a>
+                </div>
+                <div class="nav-option">
+                    <img src="../home-page/home-page-imgs/bookshelf.png" alt="">
+                    <a href="../quiz-library/quiz-librarry.html">Thư viện</a>
+                </div>
+                <div class="nav-option" style="border-radius: 15px; background-color: #1d1a40;">
+                    <img src="../home-page/home-page-imgs/choose.png" alt="">
+                    <a href="../do-quiz/do-quiz.html">Làm quiz</a>
+                </div>
+                <div class="nav-option">
+                    <img src="../home-page/home-page-imgs/clock.png" alt="">
+                    <a href="../quizz-history/quiz-history.html">Lịch sử làm bài</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content Panel -->
+        <div class="main">
+            <div id="header"></div>
+            <div id="content"></div>
+            <div class="web-body">
+                
+                <!-- 1. Upload Screen -->
+                <div class="quiz-upload-area" id="quizUploadArea">
+                    <div class="welcomeText">
+                        <h1>Làm Bài Quiz - Bắt đầu thử thách kiến thức</h1>
+                        <p>Tải tệp đề bài định dạng `.json` hoặc dán link chia sẻ để vào làm bài ngay</p>
+                    </div>
+
+                    <div class="upload-container">
+                        <!-- Drag & Drop File Box -->
+                        <div class="upload-box" id="uploadBox">
+                            <input type="file" id="quizFileInput" accept=".json" style="display: none;">
+                            <label for="quizFileInput" class="upload-label">
+                                <div class="upload-icon">📤</div>
+                                <h3>Chọn tệp JSON đề bài</h3>
+                                <p>Nhấn vào đây hoặc kéo thả file .json của bạn vào đây</p>
+                            </label>
+                        </div>
+
+                        <div class="divider">
+                            <span>HOẶC</span>
+                        </div>
+
+                        <!-- Link Input Box -->
+                        <div class="link-load-box">
+                            <h3>Nhập Link Quiz trực tiếp</h3>
+                            <div class="link-input-row">
+                                <input type="text" id="quizLinkInput" placeholder="Dán đường dẫn chia sẻ quiz tại đây...">
+                                <button class="load-link-btn" id="loadQuizFromLinkBtn">Tải đề bài</button>
+                            </div>
+                            <div class="link-error" id="linkErrorMsg" style="display: none;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Play Screen -->
+                <div class="quiz-play-area hidden" id="quizPlayArea">
+                    
+                    <!-- Quiz Intro Modal Overlay -->
+                    <div class="quiz-intro-overlay" id="quizIntroOverlay">
+                        <div class="quiz-intro-card">
+                            <div class="intro-badge">ĐỀ THI ĐÃ SẴN SÀNG</div>
+                            <h2 id="quizIntroTitle">Bài làm trắc nghiệm</h2>
+                            <p>Vui lòng xem thông tin chi tiết cấu hình đề thi bên dưới trước khi bắt đầu.</p>
+                            
+                            <div class="quiz-intro-meta">
+                                <div class="meta-pill">📋 <span id="quizIntroQuestionCount">-- câu hỏi</span></div>
+                                <div class="meta-pill">🔀 <span id="quizIntroShuffle">Xáo trộn: Không</span></div>
+                                <div class="meta-pill">⏩ <span id="quizIntroAutoAdvance">Chuyển câu: Tự động</span></div>
+                                <div class="meta-pill hidden" id="quizIntroTimer">⏱️ <span id="quizIntroTimerText">Giới hạn: --</span></div>
+                            </div>
+                            
+                            <div class="quiz-intro-actions">
+                                <button class="play-btn success" id="quizIntroStartBtn">🚀 Vào làm bài</button>
+                                <button class="play-btn danger" id="quizIntroCancelBtn">↩️ Hủy bỏ</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Active Play Header -->
+                    <div class="quiz-play-header">
+                        <div class="quiz-info-left">
+                            <span class="progress-badge" id="quizProgress">Câu 1/10</span>
+                            <h2 id="quizTitle" class="play-title">Đề thi Lịch sử Việt Nam</h2>
+                        </div>
+                        <div class="quiz-info-right">
+                            <!-- Score Display -->
+                            <div class="score-display">
+                                🏆 Điểm số: <span id="quizScoreDisplay">0</span>
+                            </div>
+                            <!-- Timer Countdown -->
+                            <div class="quiz-timer hidden" id="quizTimer">
+                                <span class="timer-icon">⏱️</span>
+                                <span class="timer-display" id="timerDisplay">10:00</span>
+                                <button class="timer-pause-btn" id="timerPauseBtn" title="Tạm dừng">⏸️</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Question Container -->
+                    <div class="question-card">
+                        <div class="question-text-box">
+                            <h2 id="quizQuestionText">Nội dung câu hỏi đang được tải...</h2>
+                        </div>
+
+                        <!-- Drag icons for True/False questions (Top area for mobile/desktop) -->
+                        <div class="drag-icons-container hidden" id="studentDragIconsTop">
+                            <div class="drag-icon correct" draggable="true" data-answer="true">O (Đúng)</div>
+                            <div class="drag-icon incorrect" draggable="true" data-answer="false">X (Sai)</div>
+                        </div>
+
+                        <!-- Options wrapper -->
+                        <div class="options-wrapper">
+                            <div id="quizOptionsContainer">
+                                <!-- Options will be dynamically rendered here -->
+                            </div>
+                        </div>
+
+                        <!-- Action buttons footer -->
+                        <div class="action-btn-container">
+                            <button class="action-next-btn hidden" id="action-btn">Kiểm tra đáp án</button>
+                        </div>
+                    </div>
+
+                    <!-- Floating Feedback Text -->
+                    <div class="quiz-feedback-text" id="quizFeedback"></div>
+                </div>
+
+                <!-- 3. Results Screen -->
+                <div class="quiz-results-area hidden" id="quizResultsArea">
+                    <div class="results-card">
+                        <div class="congrats-icon">🎉</div>
+                        <h2>Chúc mừng bạn đã hoàn thành bài thi!</h2>
+                        <h1 class="results-score" id="quizScore">Điểm của bạn: 8/10</h1>
+                        <p class="results-percentage" id="quizPercentage">Tỷ lệ chính xác: 80%</p>
+                        <p class="results-evaluation" id="quizEvaluation">Kết quả: Xuất sắc! ✨</p>
+
+                        <div class="results-actions">
+                            <button class="results-btn info hidden" id="redemptionQuizBtn">🔁 Làm lại các câu sai</button>
+                            <button class="results-btn success" id="restart-quiz-btn">Làm lại từ đầu</button>
+                            <button class="results-btn primary" id="load-another-quiz-btn">Làm bài quiz khác</button>
+                        </div>
+
+                        <!-- Review details panel -->
+                        <div class="review-panel" id="quizReviewContainer">
+                            <!-- Review questions list will be generated here -->
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Script imports -->
+    <script src="./do-quiz.js"></script>
+</body>
+
+</html>

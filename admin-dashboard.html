@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - QuoQizz</title>
+    <link rel="stylesheet" href="./admin-style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Admin Header -->
+        <header class="admin-header">
+            <div class="logo-section">
+                <a href="./admin-dashboard.html"><span>📚QuoQizz Admin</span></a>
+            </div>
+            
+            <!-- Navigation Tabs -->
+            <nav class="nav-tabs">
+                <button class="tab-btn active" onclick="switchTab('dashboard')">Thống kê</button>
+                <button class="tab-btn" onclick="switchTab('ads')">Quản lý Quảng cáo</button>
+                <button class="tab-btn" onclick="switchTab('notifications')">Quản lý Thông báo</button>
+            </nav>
+
+            <!-- Profile and Logout -->
+            <div class="user-profile">
+                <span class="welcome-text">Xin chào, Admin 👑</span>
+                <a href="./admin-login.html" class="logout-btn">Đăng xuất ➡️</a>
+            </div>
+        </header>
+
+        <!-- Admin Content Area -->
+        <main class="admin-content">
+            
+            <!-- Page 1: Dashboard / Statistics -->
+            <section id="dashboard" class="page-section active">
+                <h2 class="page-title">Báo cáo Thống kê hệ thống</h2>
+                
+                <!-- General Indicator Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stats-card">
+                        <span class="card-title">Truy cập hôm nay</span>
+                        <span class="card-value">1,250</span>
+                        <span class="card-trend up">▲ +12.4% so với hôm qua</span>
+                    </div>
+                    <div class="stats-card">
+                        <span class="card-title">Truy cập tháng này</span>
+                        <span class="card-value">45,800</span>
+                        <span class="card-trend up">▲ +8.1% so với tháng trước</span>
+                    </div>
+                    <div class="stats-card">
+                        <span class="card-title">Số câu hỏi (Quiz)</span>
+                        <span class="card-value">3,248</span>
+                        <span class="card-trend up">▲ +156 câu tạo mới</span>
+                    </div>
+                    <div class="stats-card">
+                        <span class="card-title">Tài khoản người dùng</span>
+                        <span class="card-value">15,420</span>
+                        <span class="card-trend up">▲ +382 tài khoản mới</span>
+                    </div>
+                </div>
+
+                <!-- Access Chart Area -->
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h3>Biểu đồ lượng truy cập hệ thống năm 2026</h3>
+                        <div class="chart-legend">
+                            <span style="display:inline-block; width:12px; height:12px; background-color:#5571ed; margin-right:5px; border-radius:3px;"></span>Lượt xem trang
+                        </div>
+                    </div>
+                    <div class="chart-img-wrapper">
+                        <img src="./imgs/admin-chart.png" alt="Biểu đồ phân tích lượt truy cập">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Page 2: Ad Control -->
+            <section id="ads" class="page-section">
+                <h2 class="page-title">Kiểm soát và Quản lý Quảng cáo</h2>
+                
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3>Danh sách Quảng cáo đang phân phối</h3>
+                        <button class="btn" onclick="toggleForm('adForm')">✚ Thêm quảng cáo mới</button>
+                    </div>
+
+                    <!-- Inline Add/Edit Form Card (Toggleable) -->
+                    <div class="inline-form-card" id="adForm" style="display:none;">
+                        <h4>Nhập thông tin quảng cáo mới</h4>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="adName">Tên chiến dịch quảng cáo</label>
+                                <input type="text" id="adName" placeholder="Ví dụ: Quảng bá Premium QuoQizz...">
+                            </div>
+                            <div class="form-group">
+                                <label for="adPosition">Vị trí hiển thị</label>
+                                <select id="adPosition">
+                                    <option value="sidebar">Sidebar (Cạnh bên)</option>
+                                    <option value="header">Header Banner (Phía trên)</option>
+                                    <option value="footer">Footer Card (Dưới chân)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="adLink">Liên kết liên kết</label>
+                                <input type="text" id="adLink" placeholder="https://example.com/promo">
+                            </div>
+                            <div class="form-group">
+                                <label for="adStatus">Trạng thái khởi tạo</label>
+                                <select id="adStatus">
+                                    <option value="active">Kích hoạt ngay (Đang chạy)</option>
+                                    <option value="paused">Tạm dừng (Lưu nháp)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row" style="margin-top: 10px; justify-content: flex-end; gap: 10px;">
+                            <button class="btn btn-delete" style="border:none;" onclick="toggleForm('adForm')">Hủy bỏ</button>
+                            <button class="btn" onclick="addNewAd()">Đồng ý lưu</button>
+                        </div>
+                    </div>
+
+                    <!-- Ads Table -->
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Chiến dịch quảng cáo</th>
+                                <th>Vị trí hiển thị</th>
+                                <th>Tỷ lệ click (CTR)</th>
+                                <th>Trạng thái</th>
+                                <th>Hành động</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adsTableBody">
+                            <tr>
+                                <td><strong>Quảng cáo Khóa học IELTS giao tiếp</strong></td>
+                                <td>Sidebar</td>
+                                <td>2.45%</td>
+                                <td><span class="status-badge active">Đang hoạt động</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-edit" onclick="editItem('IELTS')">Chỉnh sửa</button>
+                                    <button class="btn btn-sm btn-delete" onclick="deleteRow(this)">Gỡ bỏ</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Quảng bá QuoQizz Premium 2026</strong></td>
+                                <td>Header Banner</td>
+                                <td>3.89%</td>
+                                <td><span class="status-badge active">Đang hoạt động</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-edit" onclick="editItem('Premium')">Chỉnh sửa</button>
+                                    <button class="btn btn-sm btn-delete" onclick="deleteRow(this)">Gỡ bỏ</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Chương trình ưu đãi hè - Sách Tiki</strong></td>
+                                <td>Footer Card</td>
+                                <td>1.12%</td>
+                                <td><span class="status-badge paused">Đã tạm dừng</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-edit" onclick="editItem('Tiki')">Chỉnh sửa</button>
+                                    <button class="btn btn-sm btn-delete" onclick="deleteRow(this)">Gỡ bỏ</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Page 3: Notifications -->
+            <section id="notifications" class="page-section">
+                <h2 class="page-title">Quản lý Thông báo gửi người dùng</h2>
+                
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3>Danh sách Thông báo hệ thống</h3>
+                        <button class="btn" onclick="toggleForm('notiForm')">✚ Tạo thông báo mới</button>
+                    </div>
+
+                    <!-- Inline Notification Add/Edit Form Card (Toggleable) -->
+                    <div class="inline-form-card" id="notiForm" style="display:none;">
+                        <h4>Tạo thông báo gửi tới người dùng</h4>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="notiTitle">Tiêu đề thông báo</label>
+                                <input type="text" id="notiTitle" placeholder="Nhập tiêu đề thông báo...">
+                            </div>
+                            <div class="form-group">
+                                <label for="notiTarget">Đối tượng nhận tin</label>
+                                <select id="notiTarget">
+                                    <option value="all">Tất cả người dùng</option>
+                                    <option value="student">Tài khoản Học sinh</option>
+                                    <option value="teacher">Tài khoản Giáo viên</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="notiContent">Nội dung chi tiết thông báo</label>
+                                <input type="text" id="notiContent" placeholder="Nhập nội dung hiển thị cho người dùng...">
+                            </div>
+                            <div class="form-group">
+                                <label for="notiStatus">Trạng thái phát hành</label>
+                                <select id="notiStatus">
+                                    <option value="sent">Gửi ngay lập tức</option>
+                                    <option value="scheduled">Lên lịch phát hành sau</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row" style="margin-top: 10px; justify-content: flex-end; gap: 10px;">
+                            <button class="btn btn-delete" style="border:none;" onclick="toggleForm('notiForm')">Hủy bỏ</button>
+                            <button class="btn" onclick="addNewNoti()">Phát hành</button>
+                        </div>
+                    </div>
+
+                    <!-- Notifications Table -->
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Tiêu đề thông báo</th>
+                                <th>Nội dung thông báo</th>
+                                <th>Đối tượng nhận</th>
+                                <th>Trạng thái gửi</th>
+                                <th>Hành động</th>
+                            </tr>
+                        </thead>
+                        <tbody id="notiTableBody">
+                            <tr>
+                                <td><strong>Bảo trì hệ thống định kỳ</strong></td>
+                                <td>Hệ thống sẽ tạm ngừng dịch vụ từ 2:00 - 4:00 sáng ngày 10/6/2026...</td>
+                                <td>Tất cả người dùng</td>
+                                <td><span class="status-badge sent">Đã gửi thành công</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-edit" onclick="editItem('BaoTri')">Chỉnh sửa</button>
+                                    <button class="btn btn-sm btn-delete" onclick="deleteRow(this)">Gỡ bỏ</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Sự kiện Chào Hè 2026</strong></td>
+                                <td>Tham gia làm quiz nhận ngay gói VIP QuoQizz 3 ngày trải nghiệm...</td>
+                                <td>Tài khoản Học sinh</td>
+                                <td><span class="status-badge scheduled">Đang lên lịch</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-edit" onclick="editItem('ChaoHe')">Chỉnh sửa</button>
+                                    <button class="btn btn-sm btn-delete" onclick="deleteRow(this)">Gỡ bỏ</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- JS Logic for Tabs and UI simulation -->
+    <script>
+        // Switch between tabs
+        function switchTab(tabId) {
+            // Remove active classes
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+
+            // Find current clicked button and corresponding section
+            const activeBtn = Array.from(document.querySelectorAll('.tab-btn')).find(btn => btn.getAttribute('onclick').includes(tabId));
+            if (activeBtn) activeBtn.classList.add('active');
+
+            const activeSection = document.getElementById(tabId);
+            if (activeSection) activeSection.classList.add('active');
+        }
+
+        // Toggle Form card visibility
+        function toggleForm(formId) {
+            const form = document.getElementById(formId);
+            if (form.style.display === 'none') {
+                form.style.display = 'flex';
+            } else {
+                form.style.display = 'none';
+            }
+        }
+
+        // Simulation actions
+        function deleteRow(buttonElement) {
+            if (confirm("Bạn có chắc chắn muốn xóa mục này khỏi hệ thống?")) {
+                const row = buttonElement.closest('tr');
+                row.remove();
+            }
+        }
+
+        function editItem(itemName) {
+            alert("Bật biểu mẫu chỉnh sửa thông tin cho chiến dịch/thông báo: " + itemName);
+        }
+
+        function addNewAd() {
+            const name = document.getElementById('adName').value.trim();
+            const pos = document.getElementById('adPosition').value;
+            const status = document.getElementById('adStatus').value;
+
+            if (!name) {
+                alert("Vui lòng nhập tên chiến dịch quảng cáo!");
+                return;
+            }
+
+            const tbody = document.getElementById('adsTableBody');
+            const newRow = document.createElement('tr');
+            
+            const badgeClass = status === 'active' ? 'active' : 'paused';
+            const badgeText = status === 'active' ? 'Đang hoạt động' : 'Đã tạm dừng';
+            
+            const posText = pos === 'sidebar' ? 'Sidebar' : (pos === 'header' ? 'Header Banner' : 'Footer Card');
+
+            newRow.innerHTML = `
+                <td><strong>${name}</strong></td>
+                <td>${posText}</td>
+                <td>0.00%</td>
+                <td><span class="status-badge ${badgeClass}">${badgeText}</span></td>
+                <td>
+                    <button class="btn btn-sm btn-edit" onclick="editItem('${name}')">Chỉnh sửa</button>
+                    <button class="btn btn-sm btn-delete" onclick="deleteRow(this)">Gỡ bỏ</button>
+                </td>
+            `;
+            tbody.insertBefore(newRow, tbody.firstChild);
+            
+            // Clear inputs and close form
+            document.getElementById('adName').value = '';
+            document.getElementById('adLink').value = '';
+            toggleForm('adForm');
+        }
+
+        function addNewNoti() {
+            const title = document.getElementById('notiTitle').value.trim();
+            const content = document.getElementById('notiContent').value.trim();
+            const target = document.getElementById('notiTarget').value;
+            const status = document.getElementById('notiStatus').value;
+
+            if (!title || !content) {
+                alert("Vui lòng nhập đầy đủ tiêu đề và nội dung thông báo!");
+                return;
+            }
+
+            const tbody = document.getElementById('notiTableBody');
+            const newRow = document.createElement('tr');
+            
+            const badgeClass = status === 'sent' ? 'sent' : 'scheduled';
+            const badgeText = status === 'sent' ? 'Đã gửi thành công' : 'Đang lên lịch';
+            
+            const targetText = target === 'all' ? 'Tất cả người dùng' : (target === 'student' ? 'Tài khoản Học sinh' : 'Tài khoản Giáo viên');
+
+            newRow.innerHTML = `
+                <td><strong>${title}</strong></td>
+                <td>${content}</td>
+                <td>${targetText}</td>
+                <td><span class="status-badge ${badgeClass}">${badgeText}</span></td>
+                <td>
+                    <button class="btn btn-sm btn-edit" onclick="editItem('${title}')">Chỉnh sửa</button>
+                    <button class="btn btn-sm btn-delete" onclick="deleteRow(this)">Gỡ bỏ</button>
+                </td>
+            `;
+            tbody.insertBefore(newRow, tbody.firstChild);
+            
+            // Clear inputs and close form
+            document.getElementById('notiTitle').value = '';
+            document.getElementById('notiContent').value = '';
+            toggleForm('notiForm');
+        }
+    </script>
+</body>
+</html>

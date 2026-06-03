@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="../../header-footer.js"></script>
+    <link rel="stylesheet" href="./trueFalse.css">
+    <link rel="stylesheet" href="../../header.css">
+    <link rel="stylesheet" href="../../footer.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="side-bar">
+            <div class="site-logo">
+                <a href="../../home-page/home-page.html"><span>📚QuoQizz</span></a>
+            </div>
+            <div class="nav-menu">
+                <div class="nav-option" id="home-nav">
+                    <img src="../../home-page/home-page-imgs/house.png" alt="">
+                    <a href="../../home-page/home-page.html">Trang chủ</a>
+                </div>
+                <div class="nav-option" id="quiz-create">
+                    <img src="../../home-page/home-page-imgs/plus.png" alt="">
+                    <a href="../quiz-type-selection.html">Tạo quiz</a>
+                </div>
+                <div class="nav-option">
+                    <img src="../../home-page/home-page-imgs/bookshelf.png" alt="">
+                    <a href="../../quiz-library/quiz-librarry.html">Thư viện</a>
+                </div>
+                <div class="nav-option">
+                    <img src="../../home-page/home-page-imgs/choose.png" alt="">
+                    <a href="../../do-quiz/do-quiz.html">Làm quiz</a>
+                </div>
+                <div class="nav-option">
+                    <img src="../../home-page/home-page-imgs/clock.png" alt="">
+                    <a href="../../quizz-history/quiz-history.html">Lịch sử làm bài</a>
+                </div>
+            </div>
+        </div>
+        <div class="main">
+            <div id="header"></div>
+            <div id="content"></div>
+            <div class="web-body">
+                <div class="webTittle">
+                    <h1>Tạo quiz kiểu trắc nghiệm</h1>
+                </div>
+                <div class="quizTittle">
+                    <h3>Đặt tên cho quiz của bạn</h3>
+                    <input type="text" placeholder="Nhập tên quiz tại đây...">
+                </div>
+                <div class="mainQuestion">
+                    <h3>Nhập nội dung cho câu hỏi của bạn</h3>
+                    <input type="text" placeholder="Nhập câu hỏi tại đây...">
+                </div>
+                <div class="multipleChoice">
+                    <div class="firstLineOption">
+                        <div class="option">
+                            <h4>Đáp án 1</h4>
+                            <input type="text" placeholder="Nhập nội dung đáp án tại đây..." class="questionContent">
+                            <input type="checkbox">
+                        </div>
+                        <div class="option">
+                            <h4>Đáp án 2</h4>
+                            <input type="text" placeholder="Nhập nội dung đáp án tại đây..." class="questionContent">
+                            <input type="checkbox">    
+                            
+                        </div>
+                    </div>
+                    <div class="secondLineOption">
+                        <div class="option">
+                            <h4>Đáp án 3</h4>
+                            <input type="text" placeholder="Nhập nội dung đáp án tại đây..." class="questionContent">
+                            <input type="checkbox">
+                        </div>
+                        <div class="option">
+                            <h4>Đáp án 4</h4>
+                            <input type="text" placeholder="Nhập nội dung đáp án tại đây..." class="questionContent">
+                            <input type="checkbox">
+                        </div>
+                    </div>
+                    <div class="selectCorrectOption">
+                        <p>Các đáp án được chọn sẽ là đáp án đúng</p>
+                    </div>
+                    <div class="addQuestion">
+                        <button id="addQuestionBtn">Thêm câu hỏi</button>
+                    </div>
+                </div>
+                <div class="questionList">
+                    <h3>Danh sách câu hỏi</h3>
+                    <ul class="questionListUL">
+                        <li>
+                            <div class="questionTittle">
+                                <h4>Câu hỏi 1: Nội dung câu hỏi sẽ hiển thị tại đây</h4>
+                            </div>
+                            <div class="multipleChoices">
+                                <div class="listOption" id="correct">
+                                    <p>A. Nội dung đáp án 1 (nếu đáp án 1 là đáp án đúng )</p>
+                                </div>
+                                <div class="listOption">
+                                    <p>B. Nội dung đáp án 2</p>
+                                </div>
+                                <div class="listOption" id="correct2">
+                                    <p>C. Nội dung đáp án 3 (nếu đáp án 3 là đáp án đúng)</p>
+                                </div>
+                                <div class="listOption">
+                                    <p>D. Nội dung đáp án 4</p>
+                                </div>
+                            </div>
+                        </li>
+                        <div class="deleteButton">
+                            <button class="deleteQuestionBtn">Xóa</button>
+                        </div>
+                    </ul>
+                </div>
+                <div class="quizFinish">
+                    <button class="finishQuizBtn" id="finishQuizBtn">Đăng tải quiz</button>
+                </div>
+            </div>
+            <div id="footer"></div>
+        </div>
+    </div>
+</body>
+
+</html>

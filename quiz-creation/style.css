@@ -1,0 +1,293 @@
+html, body {
+    margin: 0;
+    width: 100%;
+    min-height: 100vh;
+    height: 100%;
+    overflow: hidden;
+}
+.container {
+    display: flex;
+}
+.side-bar {
+    position: relative;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    width: 250px;
+    background-color: #131029;
+    height: 100vh;
+    border-right: 3px solid #1e1c33;
+}
+.site-logo {
+    width: 100%;
+    height: 50px;
+    font-size: 28px;
+    padding: 20px;
+    color: #5571ed;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: bold;
+    letter-spacing: 2px;
+    transition: all 0.6s ease;
+}
+.site-logo a {
+    text-decoration: none;
+}
+.site-logo:hover {
+    transform: scale(1.08) rotate(-5deg);
+}
+.nav-option a {
+    font-size: 17.3px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: bold;
+    color: #6366f2;
+    text-decoration: none;
+    transform: translate(20px, 2px);;
+}
+.nav-option {
+    padding: 18px;
+    display: flex;
+    justify-content: left;
+    text-align: center;
+    align-items: center;
+    margin-left: 10px;
+    width: 193px;
+    cursor: pointer;
+    margin-bottom: 5px;
+    transition: all 0.3s ease;
+}
+.nav-option img {
+    width: 23px;
+    height: 23px;
+}
+#quiz-create {
+    border-radius: 15px;
+    background-color: #1d1a40;
+}
+.nav-option:hover {
+    border-radius: 15px;
+    background-color: #1d1a40;
+    transform: translateY(5px) scale(1.1) translateX(2px);
+}
+.header {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 20px;
+    font-weight: bold;
+    display: flex;
+    height: 50px;
+    justify-content: space-between;
+    max-width: 100%;
+    background-color: #131029;
+    width: 100%;
+    padding: 15px;
+    border-bottom: 2px solid #1e1c33;
+}
+.header .tittle {
+    padding: 10px;
+    display: flex;
+}
+.header .header-logo {
+    font-size: 23px;
+    letter-spacing: 3px;
+    color: #5571ed;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+.header .header-logo:hover {
+    transform: scale(1.1) rotate(5deg);
+}
+.header .tittle .welcome-tittle {
+    color: white;
+    transform: translateX(50px);
+}
+.option-button {
+    color: white;
+    padding: 10px 20px;
+    margin-right: 30px;
+    border-radius: 25px;
+    opacity: 0.8;
+    background-color: #1a1736;
+    border: 3px solid #1e1c33;
+    transition: all 0.3s ease;
+}
+
+.option-button:hover {
+    border: 2px solid #5571ed;
+    cursor: pointer;
+    color:#6366f2;
+    transform: scale(1.1);
+}
+
+.main {
+    width: 100%;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.web-body {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    padding: 30px 50px;
+    background-color: #0b0a1c;
+    color: #e8e6f0;
+    flex: 1;
+    overflow: hidden;
+    font-family: Arial, Helvetica, sans-serif;
+    max-width: 100%;    
+}
+
+.quiz-type-selection {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.quiz-type-selection h2 {
+    font-size: 28px;
+    font-weight: bold;
+    color: #5571ed;
+}
+
+
+.body-options {
+    position: relative;
+    display: flex;
+    justify-content: space-around;
+    text-align: center;
+    align-items: center;
+    gap: 40px;
+    top: 10%;
+}
+.quiz-type-options {
+    padding-top: 70px;
+    display: flex;
+    width: 100%;
+    justify-content: space-around;
+}
+
+
+
+.quiz-type-option {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 60px;
+    background-color: #151229;
+    border-radius: 20px;
+    height: 160px;
+    width: 250px;
+    box-shadow: 3px 10px 15px black;
+    transition: all 0.3s ease-in-out;
+    cursor: pointer;
+    border: 3px solid #1e1c33;
+    box-shadow: 2px 10px 15px grey;
+    position: relative;
+}
+.quiz-type-option a {
+    color: black;
+    text-decoration: none;
+    z-index: 2;
+}
+#trueFalseType {
+    background-position: center;
+    
+    width: 180px;
+    background-image: url(https://img.freepik.com/free-vector/green-red-comic-background-retro-vector-illustration_1142-11285.jpg?semt=ais_hybrid&w=740&q=80);
+    background-size: 110% 110%;
+    background-repeat: no-repeat;
+    font-family: cursive;
+    color: white;
+    letter-spacing: 7px;
+
+}
+
+
+#trueFalseType #span1, #span2 {
+    margin: 15px;
+    font-size: 35px;
+}
+#span1 {
+    color: darkgreen;
+}
+
+#span2 {
+    color: darkred;
+}
+#multipleChoices {
+    background-position: center;
+    width: 180px;
+    background-image: url(https://exclusive.multibriefs.com/images/exclusive/0427abcdcards.jpg);
+    background-size: 110% 110%;
+    background-repeat: no-repeat;
+    font-family: cursive;
+    color:black;
+    letter-spacing: 7px;
+}
+#multipleChoices h1 {
+    font-weight: bold;
+    margin: 15px;
+    font-size: 30.5px;
+    width: 265px;
+    text-align: center;
+    align-items: center;
+}
+
+#multipleChoices:hover, #trueFalseType:hover {
+    transform: scale(1.1) translateY(-9px);
+    box-shadow: 2px 10px 15px #5571ed;
+}
+
+#trueFalseType {
+    background-position: center;
+    
+    width: 180px;
+    background-image: url(https://img.freepik.com/free-vector/green-red-comic-background-retro-vector-illustration_1142-11285.jpg?semt=ais_hybrid&w=740&q=80);
+    background-size: 110% 110%;
+    background-repeat: no-repeat;
+    font-family: cursive;
+    color: white;
+    letter-spacing: 7px;
+
+}
+.option-block img {
+    height: 40px;
+    width: 40px;
+}
+#paragraph {
+    text-decoration: none;
+    background-image: url(https://www.shortform.com/blog/wp-content/uploads/2022/01/colored-feathers.jpg);
+    background-position:absolute;
+    background-size: cover;
+    color: black;
+    font-family: cursive;
+}
+
+#paragraph:hover {
+    z-index: 2;
+    transform: scale(1.1) translateY(-9px);
+    box-shadow: 2px 10px 15px #5571ed;
+    background-position: center;
+}
+
+#paragraph h1 { 
+    z-index: 2;
+}
+
+
+
+#qTypeIcon {
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    right: 10px;
+    bottom: 10px;
+    opacity: 0.35;
+    z-index: 1;
+    pointer-events: none;
+}
+
+

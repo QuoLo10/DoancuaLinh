@@ -1,0 +1,52 @@
+{
+  "title": "Thử Thách Địa Lý Việt Nam",
+  "category": "Địa lý",
+  "settings": {
+    "shuffleQuestions": false,
+    "shuffleAnswers": false,
+    "autoAdvance": false,
+    "timerEnabled": true,
+    "timerDuration": 5
+  },
+  "questions": [
+    {
+      "id": 101,
+      "text": "Hồ nước ngọt tự nhiên lớn nhất Việt Nam là hồ nào?",
+      "type": "multiple",
+      "answers": [
+        "Hồ Hoàn Kiếm",
+        "Hồ Ba Bể",
+        "Hồ Tây",
+        "Hồ Trị An"
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "id": 102,
+      "text": "Đánh giá tính Đúng (O) / Sai (X) của các mệnh đề địa lý dưới đây:",
+      "type": "truefalse",
+      "answers": [
+        "Sông Mê Kông chảy qua lãnh thổ Việt Nam và đổ ra Biển Đông.",
+        "Đỉnh núi Phan Xi Păng cao nhất Việt Nam nằm ở dãy núi Trường Sơn Bắc.",
+        "Đường bờ biển nước ta kéo dài khoảng 3.260 km từ Quảng Ninh đến Kiên Giang."
+      ],
+      "answerStates": [
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "id": 103,
+      "text": "Tỉnh nào có diện tích tự nhiên lớn nhất nước ta hiện nay?",
+      "type": "multiple",
+      "answers": [
+        "Thanh Hóa",
+        "Lâm Đồng",
+        "Nghệ An",
+        "Gia Lai"
+      ],
+      "correctAnswer": 2
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./style.css">
+    <script src="../header-footer.js"></script>
+    <link rel="stylesheet" href="../header.css">
+    <link rel="stylesheet" href="../footer.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="side-bar">
+            <div class="site-logo">
+                <a href="../home-page/home-page.html"><span>📚QuoQizz</span></a>
+            </div>
+            <div class="nav-menu">
+                <div class="nav-option" id="home-nav">
+                    <img src="../home-page/home-page-imgs/house.png" alt="">
+                    <a href="../home-page/home-page.html">Trang chủ</a>
+                </div>
+                <div class="nav-option" id="quiz-create">
+                    <img src="../home-page/home-page-imgs/plus.png" alt="">
+                    <a href="../quiz-creation/quiz-type-selection.html">Tạo quiz</a>
+                </div>
+                <div class="nav-option">
+                    <img src="../home-page/home-page-imgs/bookshelf.png" alt="">
+                    <a href="../quiz-library/quiz-librarry.html">Thư viện</a>
+                </div>
+                <div class="nav-option">
+                    <img src="../home-page/home-page-imgs/choose.png" alt="">
+                    <a href="../do-quiz/do-quiz.html">Làm quiz</a>
+                </div>
+                <div class="nav-option">
+                    <img src="../home-page/home-page-imgs/clock.png" alt="">
+                    <a href="../quizz-history/quiz-history.html">Lịch sử làm bài</a>
+                </div>
+            </div>
+        </div>
+        <div class="main">
+            <div id="header"></div>
+            <div id="content"></div>
+            <div class="web-body">
+                <div class="quiz-type-selection">
+                    <h2>Chọn kiểu quiz bạn muốn tạo</h2>
+                    <div class="quiz-type-options">
+                        <a href="./multipleType/multipleType.html" class="quiz-type-option" id="multipleChoices">
+                            <h1><span id="cyan">Trắc</span> <span id="darkcyan">Nghiệm</span></h1>
+                        </a>
+                        <a href="./TrueFalse/trueFalse.html" class="quiz-type-option" id="trueFalseType">
+                            <h1><span id="span1">Đúng</span>/<span id="span2">Sai</span></h1>
+                        </a>
+                        <a href="./ParaType/paraType.html" class="quiz-type-option" id="paragraph">
+                            <img src="../imgs/1-removebg-preview.png" alt="" id="qTypeIcon">
+                            <h1>Tự luận</h1>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div id="footer"></div>
+            <div id="content"></div>
+        </div>
+</body>
+
+</html>

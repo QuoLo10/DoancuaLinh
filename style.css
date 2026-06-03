@@ -1,0 +1,174 @@
+body {
+    border-radius: 5%;
+    margin: 5%;
+    background-image: url(https://cdn.dribbble.com/userupload/10087443/file/original-ed1c1a661782538c3b29579493c2b1c4.jpg);
+    background-size: cover;
+    background-repeat: no-repeat;
+    height: 100%;
+}
+.login-card {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    height: 400px;
+    width: 700px;
+    background-image: url(https://t4.ftcdn.net/jpg/01/99/10/23/360_F_199102302_LpSGaDWCp5WzgXz30956ZS3O7JAunkJy.jpg);
+    border-radius: 20px;
+    text-align: center;
+    font-family: cursive;
+    color:cornflowerblue;
+    -webkit-text-stroke: 1px purple;
+    font-size: 23px;
+    border: 4px solid black;
+    box-shadow: 1px 5px 10px rgba(0, 0, 0, 0.8);
+}
+.login-card .logic-type {
+    display: flex;
+    height: 50px;
+    background: black;
+    padding-bottom: 2px;
+}
+.user-tab {
+    background: white; 
+    color: black;
+    clip-path: polygon(0 0, 45% 0, 60% 105%, 0 105%);
+    margin-right: -50px; 
+    position: relative;
+    z-index: 2;
+    border-top-left-radius: 20px;
+    padding: 5px 30px;
+    width: 650px;
+}
+.user-tab span {
+    position: relative;
+    top: 50%;
+    right: 23%;
+}
+.admin-tab {
+    top: 0%;
+    left: 45%;
+    position: absolute;
+    background: darkgray;
+    color: white;
+    z-index: 1;
+    clip-path: polygon(0 0, 100% 0, 100% 105%, 45% 270%);
+    width: 387px;
+    height: 42px;
+    border-top-right-radius: 20px;
+    opacity: 0.85;
+}
+.admin-tab:hover {
+    opacity: 1.5;
+}
+.login-input {
+    position: relative;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+.login-input .input-group {
+    font-size: 30px;
+    padding: 5px 20px;
+}
+.login-input .input-group img {
+    display: none;
+    position: absolute;
+    top: -25%;
+    left: 45%;
+    width: 80px;
+    height: 80px;
+    transition: all 0.3s ease;
+}
+
+.login-input .input-group input {
+    width: 250px;
+    height: 30px;
+    border-radius: 10px;
+}
+
+.login-input .input-group2 {
+    font-size: 30px;
+    transform: translateY(30px);
+}
+
+
+
+.login-input .input-group2 img {
+    display: none;
+    position: absolute;
+    transform: translateY(-60px);
+    left: 45%;
+    width: 80px;
+    height: 80px;
+    transition: all 0.3s ease;
+}
+
+.login-input .input-group2:focus-within img {
+    display: block;
+    animation: 
+    fly-up2 0.8s ease,
+    flying2 1s ease infinite;
+}
+
+
+.login-input .input-group2 input {
+    width: 250px;
+    height: 30px;
+    border-radius: 10px;
+}
+
+
+
+.login-input button {
+    font-size: large;
+    transform: translateY(35px);
+    padding: 8px 40px;
+    border-radius: 5px;
+    cursor: pointer;
+    background-image: url(https://wallpaperaccess.com/full/5122560.jpg);
+}
+
+.login-input .input-group:focus-within img {
+    display: block;
+    animation: 
+      fly-up 1s ease,
+      flying 1s ease infinite;
+}
+@keyframes fly-up {
+    0% {
+        transform: translateY(20px);
+    }
+
+    50% {
+        transform: translateY(0);
+    }
+}
+
+@keyframes fly-up2 {
+    0% {
+        transform: translateY(-160px);
+    }
+
+    50% {
+        transform: translateY(-60px);
+    }
+}
+
+@keyframes flying2 {
+    70% {
+        transform: translateY(-70px);
+    }
+    100% {
+        transform: translateY(-60px);
+    }
+}
+
+@keyframes flying {
+    60% {
+        transform: translateY(-10px);
+    }
+    100% {
+        transform: translateY(0px);
+    }
+}

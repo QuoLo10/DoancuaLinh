@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="../../header-footer.js"></script>
+    <link rel="stylesheet" href="./ParaType.css">
+    <link rel="stylesheet" href="../../header.css">
+    <link rel="stylesheet" href="../../footer.css">
+</head>
+<body>
+    <div class="container">
+            <div class="side-bar">
+                <div class="site-logo">
+                    <a href="../../home-page/home-page.html"><span>📚QuoQizz</span></a>
+                </div>
+                <div class="nav-menu">
+                    <div class="nav-option" id="home-nav">
+                        <img src="../../home-page/home-page-imgs/house.png" alt="">
+                        <a href="../../home-page/home-page.html">Trang chủ</a>
+                    </div>
+                    <div class="nav-option" id="quiz-create">
+                        <img src="../../home-page/home-page-imgs/plus.png" alt="">
+                        <a href="../quiz-type-selection.html">Tạo quiz</a>
+                    </div>
+                    <div class="nav-option">
+                        <img src="../../home-page/home-page-imgs/bookshelf.png" alt="">
+                        <a href="../../quiz-library/quiz-librarry.html">Thư viện</a>
+                    </div>
+                    <div class="nav-option">
+                        <img src="../../home-page/home-page-imgs/choose.png" alt="">
+                        <a href="../../do-quiz/do-quiz.html">Làm quiz</a>
+                    </div>
+                    <div class="nav-option">
+                        <img src="../../home-page/home-page-imgs/clock.png" alt="">
+                        <a href="../../quizz-history/quiz-history.html">Lịch sử làm bài</a>
+                    </div>
+                </div>
+            </div>
+            <div class="main">
+                <div id="header"></div>
+                <div id="content"></div>
+                <div class="web-body">
+                    <div class="webTittle">
+                        <h1>Tạo quiz kiểu trắc nghiệm</h1>
+                    </div>
+                    <div class="quizTittle">
+                        <h3>Đặt tên cho quiz của bạn</h3>
+                        <input type="text" placeholder="Nhập tên quiz tại đây...">
+                    </div>
+                    <div class="mainQuestion">
+                        <h3>Nhập nội dung cho câu hỏi của bạn</h3>
+                        <input type="text" placeholder="Nhập câu hỏi tại đây...">
+                    </div>
+                    <div class="multipleChoice">
+                        <div class="answerInput">
+                            <p>Đáp án mẫu</p>
+                            <input type="text" placeholder="Nhập đáp án mẫu tại đây...">
+                        </div>
+                    </div>
+                    <div class="questionList">
+                        <h3>Danh sách câu hỏi</h3>
+                        <ul class="questionListUL">
+                            <li>
+                                <div class="questionTittle">
+                                    <h4>Câu hỏi 1: Nội dung câu hỏi sẽ hiển thị tại đây</h4>
+                                </div>
+                                <div class="multipleChoices">
+                                    <p>Đáp án mẫu: Nội dung đáp án mẫu sẽ hiển thị tại đây</p>
+                                </div>
+                            </li>
+                            <div class="deleteButton">
+                                <button class="deleteQuestionBtn">Xóa</button>
+                            </div>
+                        </ul>
+                    </div>
+                    <div class="quizFinish">
+                        <button class="finishQuizBtn"    id="finishQuizBtn">Đăng tải quiz</button>
+                    </div>
+                </div>
+                <div id="footer"></div>
+                <div id="content"></div>
+            </div>
+    </div>
+</body>
+</html>
